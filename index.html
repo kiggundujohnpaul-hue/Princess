@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Princess Melissa 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="music" loop>
+    <source src="iwaloveu-jazz.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="box" id="box">
+    <h2>💌 Hey Princess Melissa Megweezy 💌</h2>
+    <p>I have something very important to ask you…</p>
+    <button onclick="next()">Continue 💖</button>
+  </div>
+
+  <button class="no" id="noBtn" onclick="runAway()" style="display:none;">
+    No 🙃
+  </button>
+
+<script>
+  let step = 0;
+
+  function next() {
+    const box = document.getElementById("box");
+    const music = document.getElementById("music");
+
+    // start music after first click
+    music.play();
+
+    if (step === 0) {
+      box.innerHTML = `
+        <h2>🎶 Soft jazz playing… 🎶</h2>
+        <p>This song made me think of you 🥰</p>
+        <button onclick="next()">Keep going 😌</button>
+      `;
+    }
+
+    else if (step === 1) {
+      box.innerHTML = `
+        <h2>😳 Final Question 😳</h2>
+        <p>Princess Melissa Megweezy,<br>will you be my Valentine?</p>
+        <button class="yes" onclick="yes()">YES ❤️</button>
+      `;
+      document.getElementById("noBtn").style.display = "block";
+      moveNoButton();
+    }
+
+    step++;
+  }
+
+  function yes() {
+    document.getElementById("box").innerHTML = `
+      <h2>❤️ I WILL ALWAYS LOVE YOU ❤️</h2>
+      <p>Thank you for being my Valentine 🥰</p>
+      <p>February 14th is officially ours 💘</p>
+    `;
+    document.getElementById("noBtn").style.display = "none";
+  }
+
+  function moveNoButton() {
+    const noBtn = document.getElementById("noBtn");
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+  }
+
+  function runAway() {
+    moveNoButton();
+  }
+</script>
+
+</body>
+</html>
